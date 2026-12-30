@@ -6,6 +6,10 @@
   <strong>Close your terminal mid-session and Dr. Exitti will have a word with you.</strong>
 </p>
 
+<p align="center">
+  <img src="docs/assets/exitti-demo.gif" width="840" alt="A Claude Code window closes without /exit. On the next Codex launch, Quill delivers four pages about the interrupted Claude Code session. Each Space press advances one page. Codex opens and exits cleanly with /exit.">
+</p>
+
 ## Quick install
 
 Copy the whole block and run it once in **Bash or Zsh**. You’ll need macOS or Linux, Python 3.9+, Node.js 22.20+, npm and Git access.
@@ -24,10 +28,6 @@ Launch any supported CLI **in this terminal**. Setup adds one marked block to yo
   <a href="#quills-notebook">Streaks</a> &nbsp;·&nbsp;
   <a href="#faq">FAQ</a> &nbsp;·&nbsp;
   <a href="#uninstall">Uninstall</a>
-</p>
-
-<p align="center">
-  <img src="docs/assets/exitti-demo.gif" width="840" alt="A Claude Code window closes without /exit. On the next Codex launch, Quill delivers four pages about the interrupted Claude Code session. Each Space press advances one page. Codex opens and exits cleanly with /exit.">
 </p>
 
 <p align="center">
