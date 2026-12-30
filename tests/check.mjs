@@ -55,11 +55,12 @@ try {
   };
   const options = { env, cwd, encoding: 'utf8', timeout: 90_000 };
   const cli = fileURLToPath(import.meta.resolve('skills/bin/cli.mjs'));
-  const add = (...args) => execFileSync(process.execPath, [cli, 'add', root, ...args], options);
-  const listing = add('--list');
+  const add = (...args) => execFileSync(process.execPath, [cli, 'add', ...args], options);
+  const listing = add(root, '--list');
   assert.match(listing, /Found 1 skill\b/);
   assert.match(listing, /\bexitti\b/);
-  add('--skill', 'exitti', '--global', '--agent', 'codex', '--copy', '--yes');
+  // Exercise the README command in a fresh home without Codex installed.
+  add('-g', '-a', 'codex', '-y', root);
 
   const installed = join(home, '.agents/skills/exitti');
   assert.ok(lstatSync(installed).isDirectory(), 'Expected an independent install');
@@ -76,6 +77,9 @@ try {
   const preview = execFileSync('python3', ['-I', launcher, 'preview', '--still'], options);
   assert.match(preview, /Dr\. Exitti/);
   console.log('Verified skills CLI discovery, installed files and offline preview.');
+
+  execFileSync('python3', ['-I', join(root, 'tests/setup.py'), installed], { ...options, stdio: 'inherit' });
+  console.log('Verified automatic setup, repeat installs, CLI selection and disconnect.');
 
   if (process.argv.includes('--terminal')) {
     const test = join(root, 'tests/verify.py');

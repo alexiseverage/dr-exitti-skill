@@ -105,6 +105,12 @@ def verify():
             utility.expect(b"STARTED")
     assert "STARTED" in capture("run", "piped prompt")
     function = capture("shell")
+    wrappers = re.compile(r"function (\w+) \{")
+    assert set(wrappers.findall(function)) == {
+        "codex", "claude", "gemini", "copilot", "opencode", "aider"
+    }
+    selected = capture("shell", "claude", "codex")
+    assert set(wrappers.findall(selected)) == {"claude", "codex"}
     for shell in (["bash", "--noprofile", "--norc"], ["zsh", "-df"]):
         if shell[0] == "zsh" and not Path("/bin/zsh").exists():
             continue

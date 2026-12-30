@@ -12,9 +12,9 @@ npm run check
 npm test
 ```
 
-The quick check reads the metadata and documentation, lists the skill with the pinned skills CLI, installs a copy in a temporary home and plays a still preview. The full suite repeats those checks and runs [terminal tests](tests/verify.py) with six stand-in clients. These tests need no AI accounts, shell edits or real session history.
+The quick check reads the metadata and documentation, lists the skill with the pinned skills CLI, installs a copy in a temporary home and checks the still preview and shell setup in disposable homes. The full suite repeats those checks and runs [terminal tests](tests/verify.py) with six stand-in clients. These tests need no AI accounts, shell edits or real session history.
 
-To check the dialogue by hand, run the [preview](README.md#quick-start). Test a small terminal and a color terminal. For changes to skill routing, review the positive and negative [trigger examples](tests/evals/trigger-queries.json) and the [evaluation prompts](tests/evals/evals.json).
+To check the dialogue by hand, run the [preview](README.md#preview). Test a small terminal and a color terminal. For changes to skill routing, review the positive and negative [trigger examples](tests/evals/trigger-queries.json) and the [evaluation prompts](tests/evals/evals.json).
 
 ## Send a change
 

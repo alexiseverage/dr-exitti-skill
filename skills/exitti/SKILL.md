@@ -30,10 +30,10 @@ Use a UTF-8 color terminal at least 70 columns by 20 rows for the full [Quill po
 1. Check the user's shell, `python3` and the requested executable names on PATH. The supported names are `codex`, `claude`, `gemini`, `copilot`, `opencode` and `aider`. Keep existing customizations intact.
 2. For a single session use the absolute launcher path from the intended project. For example, run `python3 -I /path/to/exitti/scripts/exitti.py run --cli claude --continue`. Bare `run` still launches Codex. Arguments after the selector go to the CLI unchanged.
 3. For Bash or Zsh run `python3 -I scripts/exitti.py shell` to print a block covering all supported clients. For example, use `shell codex claude` to track just those two commands. At shell startup the block skips missing executables, aliases and existing functions. If a command is skipped, report the collision before changing it.
-4. If the user requests persistent setup, put the block once at the end of the appropriate interactive shell startup file using a stable, trusted installation path. Replace a previous Exitti block in place. For temporary use, paste the block into the current shell.
+4. For a requested persistent setup from the global `~/.agents/skills/exitti` installation, run `source ~/.agents/skills/exitti/setup.sh` in the intended Bash or Zsh shell. [Setup](setup.sh) loads the functions there and [maintains one marked block](scripts/setup_shell.py) in that shell’s startup file. By default it covers all supported commands. Pass names after `setup.sh` to limit the list. A separate agent process cannot change a parent terminal’s functions. For a temporary setup, use only the printed block.
 5. In a new shell check each requested command with `type` and `--version`. Run `python3 -I scripts/exitti.py status` to inspect the counts. Report the path, scope and checks. Avoid opening a nested interactive session in the user's profile to test setup.
 
-To disconnect, remove only the block between `# BEGIN Exitti` and `# END Exitti` and start a new shell. Preserve unrelated settings, running sessions, and state.
+To disconnect, run `source ~/.agents/skills/exitti/setup.sh --remove` in the same shell type before uninstalling and start a new shell. If setup is missing, remove only the block between `# BEGIN Exitti` and `# END Exitti`. Preserve unrelated settings, running sessions, and state.
 
 ## Check memory and streaks
 
