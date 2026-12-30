@@ -6,28 +6,39 @@
   <strong>Close your terminal mid-session and Dr. Exitti will have a word with you.</strong>
 </p>
 
+## Quick install
+
+Copy the whole block and run it once in **Bash or Zsh**. You’ll need macOS or Linux, Python 3.9+, Node.js 22.20+, npm and Git access.
+
+```sh
+npx -y skills add -g -a codex -y \
+  alexiseverage/dr-exitti-skill &&
+source ~/.agents/skills/exitti/setup.sh
+```
+
+Launch any supported CLI **in this terminal**. Setup adds one marked block to your shell startup file for future sessions. Quill tracks all six by default. Codex itself is optional.
+
 <p align="center">
-  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
-  <a href="#shell-setup">Shell setup</a> &nbsp;·&nbsp;
+  <a href="#preview">Preview</a> &nbsp;·&nbsp;
+  <a href="#shell-setup">Setup</a> &nbsp;·&nbsp;
   <a href="#quills-notebook">Streaks</a> &nbsp;·&nbsp;
-  <a href="#faq">FAQ</a>
+  <a href="#faq">FAQ</a> &nbsp;·&nbsp;
+  <a href="#uninstall">Uninstall</a>
 </p>
 
 <p align="center">
-  <img src="docs/assets/exitti-demo.gif" width="840" alt="After Claude Code closes abruptly, Quill appears on the next Codex launch. His dialogue types out one page at a time. Four Space presses later, Codex opens.">
+  <img src="docs/assets/exitti-demo.gif" width="840" alt="A Claude Code window closes without /exit. On the next Codex launch, Quill delivers four pages about the interrupted Claude Code session. Each Space press advances one page. Codex opens and exits cleanly with /exit.">
 </p>
 
 <p align="center">
   Codex &nbsp;·&nbsp; Claude&nbsp;Code &nbsp;·&nbsp; Gemini&nbsp;CLI &nbsp;·&nbsp; GitHub&nbsp;Copilot&nbsp;CLI &nbsp;·&nbsp; OpenCode &nbsp;·&nbsp; Aider
 </p>
 
-Meet **Quill**, the possum scientist behind the clipboard. He keeps one notebook for all six labs. If you leave Claude Code hanging and open Codex tomorrow, he’ll be there with four pages of findings.
+Meet **Quill**, the possum scientist behind this [Agent Skill](https://agentskills.io/). He keeps one notebook for all six labs. If you leave Claude Code hanging and open Codex tomorrow, he’ll be there with four pages of findings.
 
-## Quick start
+## Preview
 
-Dr. Exitti is an [Agent Skill](https://agentskills.io/) with a small Python launcher. It runs locally on **macOS and Linux** with **Python 3.9+** and an interactive terminal. Bash and Zsh can launch it automatically.
-
-From a checkout, try the scene above without installing anything. The preview runs offline and leaves your streak alone.
+Try the scene above from a checkout without installing anything. The preview runs offline and leaves your streak alone.
 
 ```sh
 python3 -I skills/exitti/scripts/exitti.py preview \
@@ -51,32 +62,46 @@ Wait for **Press any key** on each page. Quill ignores early keypresses. If you 
 
 ## Shell setup
 
-**1. Install with [skills.sh](https://skills.sh).** Run this from any directory with Node.js 22.20+ and npm. You need Git access to this repository.
-
-```sh
-npx skills add alexiseverage/dr-exitti-skill --skill exitti \
-  --global --agent codex --copy
-```
-
-If you already cloned the repository, run `npx skills add . --skill exitti --global --agent codex --copy` from its root. To disable CLI telemetry and audit requests, prefix either command with `DISABLE_TELEMETRY=1`.
-
-**2. Choose the commands Quill watches.** The install above puts the skill in the shared agent directory. The launcher handles tracking across all six CLIs.
-
-```sh
-quill="$HOME/.agents/skills/exitti/scripts/exitti.py"
-python3 -I "$quill" shell
-```
-
-This prints a block for Bash or Zsh. To watch only two clients, use `python3 -I "$quill" shell claude codex` instead. The block skips missing commands and preserves existing aliases and functions.
-
-**3. Enable it.** Paste the printed block into your current shell to try it, or put it once at the end of `~/.zshrc` or `~/.bashrc` and open a new terminal. Replace any earlier Exitti block. Start your CLI as usual.
+Quill automatically tracks all six supported commands he finds. He skips missing commands and leaves existing aliases and functions alone. The `codex` installer target selects the shared `~/.agents/skills` directory. Codex itself is optional.
 
 <details>
-<summary>Prefer a single session without editing your shell?</summary>
+<summary>Optional · Watch only specific CLIs</summary>
 
-Run the installed launcher from your project. Replace `claude` with `codex`, `gemini`, `copilot`, `opencode` or `aider` as needed. The launcher forwards any following arguments.
+After installation, pass the commands you want to [setup.sh](skills/exitti/setup.sh). For example, to track only Claude Code and Codex, run
 
 ```sh
+source ~/.agents/skills/exitti/setup.sh claude codex
+```
+
+Choose from `codex`, `claude`, `gemini`, `copilot`, `opencode` and `aider`. Run setup without names to restore the default. When narrowing the list, open a fresh terminal to drop the old functions.
+
+</details>
+
+<details>
+<summary>What changes in my shell?</summary>
+
+The first command installs the skill. The two `-y` flags accept the npm and skills CLI prompts. The second command runs [setup](skills/exitti/scripts/setup_shell.py) only if installation succeeds. It loads the functions now and maintains a single block between `# BEGIN Exitti` and `# END Exitti`.
+
+Zsh uses `~/.zshrc` or `$ZDOTDIR/.zshrc`. Bash uses `~/.bashrc` or the active login profile for a login shell. Setup prints the file it selected. Run the quick install again to update Exitti. If you customized the command list, keep those names after `setup.sh`.
+
+To review the generated block without applying it, run `python3 -I skills/exitti/scripts/exitti.py shell` from a checkout.
+
+</details>
+
+<details>
+<summary>Optional · Install from a checkout or disable installer telemetry</summary>
+
+From the repository root, replace `alexiseverage/dr-exitti-skill` with `.` in the quick install command. To disable CLI telemetry and audit requests, put `DISABLE_TELEMETRY=1` before `npx`.
+
+</details>
+
+<details>
+<summary>Optional · Try one session without editing your shell</summary>
+
+Run only the installer, then start the launcher directly. Replace `claude` with another supported command as needed.
+
+```sh
+npx skills add alexiseverage/dr-exitti-skill -g -a codex
 python3 -I "$HOME/.agents/skills/exitti/scripts/exitti.py" run --cli claude
 ```
 
@@ -130,14 +155,16 @@ Use a UTF-8 color terminal at least **70 columns × 20 rows** for the full portr
 
 </details>
 
-<details>
-<summary>How do I update or uninstall it?</summary>
+## Uninstall
 
-Repeat the installation command to refresh your copy. After an update, regenerate the shell block if the launcher path or supported commands changed.
+In the same type of shell you used for setup, disconnect Quill before removing the installed files.
 
-To disconnect, remove the block from `# BEGIN Exitti` through `# END Exitti` in your shell startup file and open a new terminal. To also uninstall the skill, run `npx skills remove exitti --global --agent codex`. Your existing sessions and local history stay intact.
+```sh
+source ~/.agents/skills/exitti/setup.sh --remove &&
+  npx skills remove exitti -g -a codex
+```
 
-</details>
+Open a fresh terminal to clear the loaded functions. Running sessions and local history stay intact. If you enabled Exitti in multiple shells, run the first line without `&&` in each one before removing the skill.
 
 ---
 
