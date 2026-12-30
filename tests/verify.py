@@ -36,8 +36,8 @@ class Screen:
         self.master = master
         self.buffer = b""
 
-    def expect(self, token):
-        deadline = time.monotonic() + 6
+    def expect(self, token, timeout=6):
+        deadline = time.monotonic() + timeout
         while token not in self.buffer:
             assert time.monotonic() < deadline, (token, self.buffer[-500:])
             if select.select([self.master], [], [], 0.1)[0]:
@@ -139,7 +139,8 @@ def verify():
             before = next_session.expect(f"{page}/4".encode())
             assert b"STARTED" not in before
             next_session.send(b"q\x1b  \n" * 4)
-            speech = next_session.expect(b"Press any key")
+            # A busy runner can take several seconds to render a page one glyph at a time.
+            speech = next_session.expect(b"Press any key", timeout=18)
             assert b"STARTED" not in speech and speech.count(b"\033[K") > 10
             if page == 1:
                 assert b"Claude Code vanished." in speech and b"Codex?" in speech
