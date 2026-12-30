@@ -1,0 +1,7 @@
+interface:
+  display_name: "Dr. Exitti"
+  short_description: "Track clean exits across six AI coding CLIs"
+  icon_small: "./assets/quill.png"
+  icon_large: "./assets/quill.png"
+  brand_color: "#9062D5"
+  default_prompt: "Use $exitti to preview Quill’s lecture and check which of my CLI commands can be tracked."

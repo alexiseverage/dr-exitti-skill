@@ -1,0 +1,21 @@
+{
+  "name": "dr-exitti-skill",
+  "private": true,
+  "description": "Development checks for Dr. Exitti, a terminal companion for AI coding CLIs.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexiseverage/dr-exitti-skill.git"
+  },
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "check": "node tests/check.mjs",
+    "test": "node tests/check.mjs --terminal"
+  },
+  "devDependencies": {
+    "skills": "1.13.1",
+    "yaml": "2.9.1"
+  }
+}

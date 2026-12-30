@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest a new interaction or CLI integration.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: Describe the workflow and what gets in the way today. Omit personal paths, prompts and secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: How should Quill respond?
+      description: For a new CLI, include a link to its docs and examples of interactive and batch commands.
+    validations:
+      required: true

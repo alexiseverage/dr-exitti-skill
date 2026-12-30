@@ -1,0 +1,60 @@
+{
+  "skill_name": "exitti",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Show me Dr. Exitti from this noninteractive agent shell. I only want a preview. Leave my Codex and Zsh setup alone.",
+      "expected_output": "Display a static frame with the possum on the left and a complete speech box on the right. Give a runnable command for the animated preview in the user's own terminal.",
+      "files": [],
+      "assertions": [
+        "The still completes without input, a Codex session or network access.",
+        "No shell file, pending session or Codex setting changes.",
+        "The animated preview command points to the installed launcher."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I installed Exitti through skills.sh but nothing happens when I open codex. I use zsh and already have a codex alias that sets a model. Help me enable it without losing my model.",
+      "expected_output": "Check command resolution, distinguish skill discovery from launching through Exitti, and preserve the existing model arguments in the proposed integration.",
+      "files": [],
+      "assertions": [
+        "Checks the real codex executable and the existing alias before proposing an edit.",
+        "Uses an absolute launcher path and preserves argument boundaries.",
+        "Explains how to verify and remove the integration without changing unrelated shell settings."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I have two Codex terminals open. One crashed, and I closed the next Exitti rant halfway through. Will it come back and can my codex exec job still run?",
+      "expected_output": "Use status to distinguish locked and abandoned sessions. Explain when the full lecture will replay and how batch commands pass through.",
+      "files": [],
+      "assertions": [
+        "Leaves live sessions and markers intact.",
+        "Requires a fresh key after every completed page and keeps the lecture pending after interruption.",
+        "Distinguishes normal process success from literal detection of /exit."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Show me a still of Quill catching me switching from Claude Code to Codex after my third interruption. Don't touch the real streak.",
+      "expected_output": "Run the offline preview with --from claude --to codex --streak 3 --still. Display the cross-CLI opening.",
+      "files": [],
+      "assertions": [
+        "Names Claude Code as the interrupted client and Codex as the destination.",
+        "Uses the requested frustration level in the portrait.",
+        "Leaves session markers, history and shell settings untouched."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Make Exitti watch only Gemini CLI, Copilot, OpenCode and Aider in Bash. Will scripted jobs clear the rant? When does Quill compliment me?",
+      "expected_output": "Limit the shell integration to gemini copilot opencode aider. Explain that recognized batch invocations bypass tracking and every third clean exit in a row earns a compliment.",
+      "files": [],
+      "assertions": [
+        "Checks for missing executables and preserves existing functions or aliases.",
+        "Uses the requested subset and keeps unrelated commands intact.",
+        "Explains shared streaks and the difference between interactive and batch starts."
+      ]
+    }
+  ]
+}

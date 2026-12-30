@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.coverage
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.session
+*.cast
+.agents/
+.codex/
+.claude/
