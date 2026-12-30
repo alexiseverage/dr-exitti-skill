@@ -17,5 +17,10 @@ else
 fi
 
 if [ "${1:-}" != "--remove" ]; then
-    . <(command python3 -I "$HOME/.agents/skills/exitti/scripts/exitti.py" shell "$@")
+    # Some macOS Bash builds close a process-substitution pipe before the
+    # writer has finished. Wait for the local generator to succeed first.
+    # It accepts only known CLI names and quotes the absolute launcher path.
+    _exitti_shell_block="$(command python3 -I "$HOME/.agents/skills/exitti/scripts/exitti.py" shell "$@")" || return $?
+    eval "$_exitti_shell_block"
+    unset _exitti_shell_block
 fi
